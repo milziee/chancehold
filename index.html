@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chancehold Terminal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Manrope:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ritual, seductive, quietly sinister — a temple machine that smiles at you.
+   IDEA: a lottery terminal in Tyron's temple; the Fate Prism is the device's heart.
+   PICTURE: the floating red-black faceted prism, glowing brighter as you offer marks.
+   COLOUR and TYPE: obsidian ground, crimson-to-black ombré, bone ink; cold steel for the hidden admin layer. Cinzel + Manrope; Plex Mono only inside the admin terminal.
+   LAYOUT: one phone-width column, one rite per screen, prism always at the top. */
+:root{color-scheme:dark;--bg:#0a0608;--bg2:#140a0e;--ink:#f2e8e1;--mute:#b3a29c;--red:#d4223b;--red2:#8e0f22;--ox:#3a0812;--line:#ffffff1a;--steel:#cdd6da;--steelbg:#0b1013}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#2a0710 0%,var(--bg) 60%) fixed,var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#app{position:relative;z-index:1;max-width:480px;margin:0 auto;min-height:100%;padding:max(env(safe-area-inset-top),14px) 20px max(env(safe-area-inset-bottom),20px);display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;height:44px;font-size:13px;color:var(--mute);opacity:0;transition:opacity .4s}
+.bar.on{opacity:1}
+.seal{display:flex;align-items:center;gap:8px}.seal b{color:var(--ink);font-weight:700}
+.marks{display:flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--line);border-radius:99px;background:#ffffff08;color:var(--ink);font-weight:700}
+.marks svg{width:12px;height:16px}
+.steps{display:flex;gap:6px}.steps i{width:18px;height:3px;border-radius:2px;background:var(--line)}.steps i.on{background:var(--red)}
+.scr{display:none;flex:1;flex-direction:column;animation:in .6s ease both}
+.scr.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h1,h2{font-family:Cinzel,serif;font-weight:700;margin:0;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(40px,12vw,52px);letter-spacing:.04em;text-align:center}
+h2{font-size:clamp(26px,7.5vw,32px)}
+p{margin:0}.lead{color:var(--mute);font-size:16px}
+.c{text-align:center}
+.gemwrap{position:relative;display:grid;place-items:center;margin:8px auto 4px}
+.gemwrap svg.gem{width:100%;height:100%;overflow:visible;animation:float 6s ease-in-out infinite;filter:drop-shadow(0 0 calc(18px + var(--g,0)*40px) rgba(212,34,59,calc(.35 + var(--g,0)*.5)))}
+.gemwrap::after{content:"";position:absolute;bottom:-6%;width:46%;height:8%;border-radius:50%;background:radial-gradient(closest-side,rgba(212,34,59,.45),transparent);animation:shadow 6s ease-in-out infinite}
+.hero{height:min(44vh,330px);aspect-ratio:200/260}
+.mid{height:min(28vh,200px);aspect-ratio:200/260}
+.sm{height:120px;aspect-ratio:200/260}
+@keyframes float{50%{transform:translateY(-12px) rotate(1.5deg)}}
+@keyframes shadow{50%{transform:scale(.8);opacity:.6}}
+.shake svg.gem{animation:shake .12s linear infinite}
+@keyframes shake{25%{transform:translate(-2px,1px) rotate(-1deg)}75%{transform:translate(2px,-1px) rotate(1deg)}}
+.ticker{overflow:hidden;border-block:1px solid var(--line);margin:18px -20px;padding:10px 0;font-size:13px;color:var(--mute);white-space:nowrap}
+.ticker span{display:inline-block;padding-left:100%;animation:tick 28s linear infinite}
+.ticker em{color:var(--ink);font-style:normal}
+@keyframes tick{to{transform:translateX(-100%)}}
+.btn{appearance:none;border:0;font:700 16px/1 Manrope,sans-serif;color:#fff;min-height:54px;padding:0 22px;border-radius:14px;width:100%;cursor:pointer;background:linear-gradient(180deg,#e22a44,#9b0f24);box-shadow:0 10px 30px -8px rgba(212,34,59,.7),inset 0 1px 0 #ffffff40;transition:transform .15s,filter .2s}
+.btn:active{transform:scale(.98)}.btn:disabled{filter:grayscale(.8) brightness(.6);cursor:default}
+.btn.ghost{background:transparent;border:1px solid #ffffff2e;box-shadow:none;color:var(--ink)}
+.btn:focus-visible,.opt:focus-within,input:focus-visible{outline:2px solid #ff8a9b;outline-offset:3px}
+.foot{margin-top:auto;display:grid;gap:10px;padding-top:18px}
+.note{font-size:13px;color:var(--mute);text-align:center}
+label.f{display:grid;gap:8px;font-size:14px;color:var(--mute);margin-top:18px}
+input[type=text]{font:500 17px Manrope,sans-serif;color:var(--ink);background:#ffffff0a;border:1px solid #ffffff24;border-radius:12px;padding:14px 16px;min-height:52px;width:100%}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.opt{position:relative;display:grid;gap:6px;padding:14px;border:1px solid #ffffff1f;border-radius:14px;background:#ffffff06;cursor:pointer;transition:border-color .2s,background .2s}
+.opt input{position:absolute;opacity:0}
+.opt svg{width:26px;height:26px;stroke:var(--red);fill:none;stroke-width:1.6}
+.opt b{font-size:15px}.opt small{font-size:13px;color:var(--mute);line-height:1.3}
+.opt:has(input:checked){border-color:var(--red);background:linear-gradient(180deg,#d4223b22,#d4223b08)}
+.card{border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#ffffff0b,#ffffff03);padding:18px}
+.arena{position:relative;height:min(52vh,420px);margin-top:14px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(90% 60% at 50% 0%,#3a081266,transparent),#0d0709;touch-action:none}
+.arena canvas{position:absolute;inset:0;width:100%;height:100%}
+.hud{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;font-weight:700;font-size:14px;pointer-events:none}
+.hud span{padding:6px 10px;border-radius:99px;background:#0009}
+.cover{position:absolute;inset:0;display:grid;place-content:center;gap:14px;padding:24px;text-align:center;background:#0a0608d9;backdrop-filter:blur(4px)}
+.legend{display:flex;justify-content:center;gap:18px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:10px;height:12px;margin-right:6px;vertical-align:-1px;clip-path:polygon(50% 0,100% 40%,50% 100%,0 40%)}
+.deeds{display:grid;gap:10px;margin-top:12px}
+.deed{display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:56px;border:1px solid #ffffff1f;border-radius:14px;cursor:pointer}
+.deed input{width:20px;height:20px;accent-color:var(--red);flex:none}
+.deed span{flex:1;font-size:15px}.deed b{color:#ff8a9b;font-size:14px;white-space:nowrap}
+.deed:has(input:checked){border-color:var(--red)}
+.big{font-family:Cinzel,serif;font-size:clamp(44px,14vw,60px);line-height:1;font-weight:700}
+.meter{height:10px;border-radius:99px;background:#ffffff12;overflow:hidden;margin:10px 0 4px}
+.meter i{display:block;height:100%;width:8%;border-radius:inherit;background:linear-gradient(90deg,#8e0f22,#ff4a63);transition:width .6s cubic-bezier(.2,.9,.2,1.2)}
+.rows{display:grid;gap:8px;margin-top:14px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:13px}
+.row .t{display:flex;justify-content:space-between;gap:8px;margin-bottom:4px}
+.row .t span:last-child{color:var(--mute);white-space:nowrap}
+.row .b{height:6px;border-radius:9px;background:#ffffff10}.row .b i{display:block;height:100%;border-radius:9px;background:var(--red);transition:width .6s}
+.row.top .b i{background:#ffd2d8}
+.row .p{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.offer{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.reel{position:relative;height:216px;margin-top:10px;overflow:hidden;border-radius:18px;border:1px solid var(--line);background:#0d0709;-webkit-mask:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
+.reel::before{content:"";position:absolute;left:10px;right:10px;top:72px;height:72px;border-block:1px solid #d4223b88;background:#d4223b14;border-radius:10px}
+.track{position:absolute;left:0;right:0;top:0;will-change:transform}
+.track div{height:72px;display:grid;place-items:center;padding:0 16px;text-align:center;font-family:Cinzel,serif;font-size:17px;line-height:1.15}
+.result{margin-top:16px;text-align:center;opacity:0;transform:translateY(8px);transition:.6s}
+.result.on{opacity:1;transform:none}
+.result .big{font-size:clamp(26px,8vw,34px);margin:8px 0}
+.glitch{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:0;background:repeating-linear-gradient(0deg,#cdd6da14 0 2px,transparent 2px 5px)}
+.glitch.on{animation:gl .9s steps(6) both}
+@keyframes gl{0%,100%{opacity:0}20%{opacity:1;transform:translateX(-6px)}40%{opacity:.4;transform:translateX(5px)}60%{opacity:1;transform:skewX(4deg)}80%{opacity:.6}}
+.leak{display:none;margin-top:14px;padding:12px 14px;border:1px dashed #cdd6da66;border-radius:12px;font:13px/1.4 "IBM Plex Mono",monospace;color:var(--steel);text-align:left}
+.leak.on{display:block;animation:in .5s both}
+#admin{font-family:"IBM Plex Mono",monospace;color:var(--steel)}
+#admin.on{display:flex}
+.term{margin:0 -20px;padding:18px 20px;background:var(--steelbg);border-block:1px solid #cdd6da33;flex:1}
+.term h2{font-family:"IBM Plex Mono",monospace;font-size:20px;font-weight:600;line-height:1.3}
+.term .k{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:4px 10px;font-size:13px;margin-top:14px}
+.term .k dt{color:#8a979d}.term .k dd{margin:0}
+.flag{color:#ff6b7f;font-weight:600}
+.memo{margin-top:16px;padding:14px;border-left:2px solid #ff6b7f;background:#ff6b7f0d;font-size:13px;line-height:1.5}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid #cdd6da1f;vertical-align:top}
+th{color:#8a979d;font-weight:400}
+tr.you td{color:#fff;background:#ff6b7f14}
+.term .btn{font-family:Manrope,sans-serif}
+.btn.steel{background:var(--steel);color:#0b1013;box-shadow:none}
+.statement{margin-top:16px;display:grid;gap:12px;color:var(--mute);font-size:15px}
+.statement b{color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.tags span{font-size:13px;padding:4px 10px;border:1px solid var(--line);border-radius:99px;color:var(--mute)}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid #cdd6da1f}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:#8a979d}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div class="glitch" id="glitch"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="omb" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff4a63"/><stop offset=".35" stop-color="#c3142f"/><stop offset=".7" stop-color="#3a0610"/><stop offset="1" stop-color="#050203"/>
+    </linearGradient>
+    <radialGradient id="core" cx=".5" cy=".42" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".25" stop-color="#ff7a8c" stop-opacity=".55"/><stop offset="1" stop-color="#ff2a46" stop-opacity="0"/></radialGradient>
+    <symbol id="gemsym" viewBox="0 0 200 260">
+      <g stroke="#ffb3be" stroke-opacity=".35" stroke-width=".8" stroke-linejoin="round">
+        <polygon points="100,8 36,82 100,104" fill="url(#omb)"/>
+        <polygon points="100,8 100,104 164,82" fill="url(#omb)"/>
+        <polygon points="36,82 100,104 100,196 46,170" fill="url(#omb)"/>
+        <polygon points="100,104 164,82 154,170 100,196" fill="url(#omb)"/>
+        <polygon points="46,170 100,196 100,252" fill="url(#omb)"/>
+        <polygon points="100,196 154,170 100,252" fill="url(#omb)"/>
+      </g>
+      <polygon points="100,8 36,82 100,104" fill="#fff" opacity=".28"/>
+      <polygon points="100,104 164,82 154,170 100,196" fill="#000" opacity=".38"/>
+      <polygon points="100,196 154,170 100,252" fill="#000" opacity=".5"/>
+      <polygon points="36,82 100,104 100,196 46,170" fill="#fff" opacity=".06"/>
+      <ellipse cx="100" cy="120" rx="46" ry="62" fill="url(#core)" class="corefx"/>
+      <path d="M100 8 L100 252 M36 82 L164 82" stroke="#fff" stroke-opacity=".12" stroke-width=".6"/>
+      <path d="M56 70 L92 26" stroke="#fff" stroke-opacity=".8" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="58" cy="96" r="1.8" fill="#fff" opacity=".9"/>
+    </symbol>
+    <symbol id="mk" viewBox="0 0 12 16"><polygon points="6,0 12,6 6,16 0,6" fill="url(#omb)" stroke="#ffb3be" stroke-width=".6"/></symbol>
+  </defs>
+</svg>
+
+<div id="app">
+  <div class="bar" id="bar">
+    <div class="seal"><span>Citizen</span><b id="cid">—</b></div>
+    <div class="steps" id="steps"><i></i><i></i><i></i><i></i></div>
+    <div class="marks"><svg><use href="#mk"/></svg><span id="mcount">0</span></div>
+  </div>
+
+  <!-- INTRO -->
+  <section class="scr on" id="intro">
+    <div class="gemwrap hero"><svg class="gem"><use href="#gemsym"/></svg></div>
+    <h1>Chancehold</h1>
+    <p class="lead c" style="margin-top:12px">Tyron watches. Tyron decides.<br>Every job, home, remedy and ration is drawn by chance — and chance is fair.</p>
+    <div class="ticker" aria-hidden="true"><span id="tick"></span></div>
+    <div class="foot">
+      <button class="btn" data-go="register">Approach the terminal</button>
+      <p class="note">A speculative world · Lottery Terminal of the Fate Prism</p>
+    </div>
+  </section>
+
+  <!-- REGISTER -->
+  <section class="scr" id="register">
+    <h2 style="margin-top:8px">Enter the register</h2>
+    <p class="lead" style="margin-top:8px">Your name is written beneath the Prism. Choose the draw you wish to enter this cycle.</p>
+    <label class="f">Name of citizen
+      <input type="text" id="name" maxlength="24" placeholder="e.g. Aliya Ren" autocomplete="off">
+    </label>
+    <p style="font-size:14px;color:var(--mute);margin-top:18px">Lottery of this cycle</p>
+    <div class="opts" id="lots"></div>
+    <div class="foot">
+      <button class="btn" id="regBtn" disabled>Receive your citizen seal</button>
+    </div>
+  </section>
+
+  <!-- GATHER -->
+  <section class="scr" id="gather">
+    <h2 style="margin-top:8px">The Gathering</h2>
+    <p class="lead" style="margin-top:6px">Catch falling Chance Marks to earn Tyron's favour. Void shards mark disobedience and cost you.</p>
+    <div class="arena" id="arena">
+      <canvas id="game"></canvas>
+      <div class="hud"><span id="gtime">15.0s</span><span id="gscore">+0</span></div>
+      <div class="cover" id="gcover">
+        <div class="legend"><span><i style="background:#e22a44"></i>Chance Mark +1</span><span><i style="background:#111;outline:1px solid #d4223b"></i>Void −1</span></div>
+        <button class="btn" id="gstart" style="width:auto">Begin the rite</button>
+      </div>
+    </div>
+    <div id="deedBox" style="display:none">
+      <p style="margin-top:18px;font-weight:700">Approved acts of devotion</p>
+      <p class="lead" style="font-size:14px">The Council rewards citizens who serve. Select any you will perform.</p>
+      <div class="deeds" id="deeds"></div>
+    </div>
+    <div class="foot"><button class="btn" id="gnext" style="display:none">Carry marks to the Prism</button></div>
+  </section>
+
+  <!-- ODDS -->
+  <section class="scr" id="odds">
+    <div class="gemwrap mid" id="oddGem"><svg class="gem"><use href="#gemsym"/></svg></div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:end;gap:10px">
+        <div><p style="font-size:14px;color:var(--mute)">Chance of a favourable fate</p><div class="big" id="fav">8%</div></div>
+        <p style="font-size:13px;color:var(--mute);text-align:right">Offered<br><b style="color:var(--ink);font-size:18px" id="spent">0</b> marks</p>
+      </div>
+      <div class="meter"><i id="meter"></i></div>
+      <div class="rows" id="orows"></div>
+      <div class="offer">
+        <button class="btn ghost" id="off1">Offer one</button>
+        <button class="btn ghost" id="offAll">Offer all</button>
+      </div>
+    </div>
+    <div class="foot"><button class="btn" id="toDraw">Enter the draw</button></div>
+  </section>
+
+  <!-- DRAW -->
+  <section class="scr" id="draw">
+    <div class="gemwrap sm" id="drawGem"><svg class="gem"><use href="#gemsym"/></svg></div>
+    <h2 class="c" id="drawTitle">The Prism turns</h2>
+    <div class="reel"><div class="track" id="track"></div></div>
+    <div class="result" id="result">
+      <p style="color:var(--mute);font-size:14px">Tyron has spoken. Your fate:</p>
+      <div class="big" id="fate"></div>
+      <p class="lead" id="fateLine" style="font-size:15px"></p>
+      <div class="leak" id="leak">⚠ maintenance panel left open — session_admin=true<br>ledger://project-tyron/allocations</div>
+    </div>
+    <div class="foot" id="drawFoot" style="visibility:hidden">
+      <button class="btn steel" id="peek" style="display:none">Look behind the terminal</button>
+      <button class="btn ghost" id="accept">Accept your fate</button>
+    </div>
+  </section>
+
+  <!-- ADMIN -->
+  <section class="scr" id="admin">
+    <div class="term">
+      <p style="font-size:12px;color:#8a979d">CHANCEHOLD COUNCIL · RESTRICTED</p>
+      <h2>Project Tyron — allocation ledger</h2>
+      <dl class="k" id="you"></dl>
+      <div class="memo"><b>Directive 7.</b> Outcomes are fixed at registration. Animations must remain statistically plausible. Release one favourable result per forty draws and broadcast it, to keep belief in the marks alive.</div>
+      <table class="stack"><thead><tr><th>Citizen</th><th>Draw</th><th>Marks</th><th>Assigned</th><th>Note</th></tr></thead><tbody id="ledger"></tbody></table>
+      <div class="foot">
+        <button class="btn steel" id="again">Draw again anyway</button>
+        <button class="btn ghost" id="close" style="border-color:#cdd6da44;color:var(--steel)">Close the panel</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- END -->
+  <section class="scr" id="end">
+    <div class="gemwrap sm"><svg class="gem"><use href="#gemsym"/></svg></div>
+    <h2 class="c">The Illusion of Choice</h2>
+    <div class="statement">
+      <p id="endLine"></p>
+      <p>In Chancehold, the Fate Prism is a sacred token of hope. Citizens earn marks, offer them, and believe they have shaped their odds. The draw looks random. It never was.</p>
+      <p><b>The question:</b> how might a society use gamified currency and the illusion of probability to control its citizens while keeping their belief in fairness and free choice?</p>
+      <div class="tags"><span>Illusion of choice</span><span>Probability</span><span>Algorithmic control</span><span>Gamification</span><span>Inequality</span><span>Autonomy</span><span>Manipulation</span><span>False hope</span></div>
+    </div>
+    <div class="foot">
+      <button class="btn" id="restart">Return the prism · begin again</button>
+    </div>
+  </section>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const LOTS={
+  employment:{name:'Employment',desc:'Your work for the next decade',icon:'<path d="M4 9h16v10H4zM9 9V6h6v3"/>',out:['Archivist of the Upper Ring','Temple Physician','Council Clerk','Harbour Labourer','Sanitation Ward, night cycle','Lower Seam mine shift'],good:3,line:'Report to your assignment at the next bell.'},
+  housing:{name:'Housing',desc:'Where you and yours will live',icon:'<path d="M4 11l8-6 8 6v8H4zM10 19v-5h4v5"/>',out:['Spire Residence','Garden Terrace','Canal Flat','Shared dormitory, Block 9','Basement cell, Ward 14'],good:2,line:'Your belongings will be moved by the Council.'},
+  healthcare:{name:'Healthcare',desc:'Whether your remedy is granted',icon:'<path d="M12 5v14M5 12h14"/><circle cx="12" cy="12" r="9"/>',out:['Full treatment, priority','Standard care','Waitlist: 14 months','Remedy denied, reapply next cycle'],good:2,line:'Tyron weighs every body equally.'},
+  rations:{name:'Rations',desc:'What reaches your table',icon:'<path d="M5 12h14a7 7 0 0 1-14 0zM9 8c0-2 2-2 2-4M13 8c0-2 2-2 2-4"/>',out:['Feast allotment','Full ration','Half ration','Grain only, weekly'],good:2,line:'Collect from your ward depot at dawn.'}
+};
+const S={name:'',lot:'employment',marks:0,spent:0,fate:0,decided:null,draws:0,deeds:[],id:''};
+const DEEDS=[['hospital','Serve a shift at the Hospital of Tyron',3],['vigil','Keep an extra vigil at the temple',1],['inform','Inform on a neighbour who doubts the draw',3]];
+
+/* audio */
+let ac;const tone=(f,d=.15,type='sine',v=.08)=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}};
+const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
+const hash=s=>{let x=2166136261;for(const c of s)x=Math.imul(x^c.charCodeAt(0),16777619)>>>0;return x};
+const clock=d=>d.toTimeString().slice(0,8)+'.'+String(d.getMilliseconds()).padStart(3,'0');
+
+/* nav */
+const ORDER=['register','gather','odds','draw'];
+function go(id){
+  document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));
+  $('#bar').classList.toggle('on',id!=='intro'&&id!=='register'&&id!=='end');
+  const k=ORDER.indexOf(id);document.querySelectorAll('#steps i').forEach((e,i)=>e.classList.toggle('on',i<=k||id==='admin'));
+  window.scrollTo(0,0);
+  if(id==='odds')renderOdds();
+  if(id==='draw')spin();
+}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{tone(392,.3,'triangle');go(b.dataset.go)});
+const setMarks=()=>{$('#mcount').textContent=S.marks};
+
+/* ticker of "winners" */
+const wins=['Citizen 4471 drew <em>Spire Residence</em>','Citizen 0932 drew <em>Temple Physician</em>','Citizen 2218 drew <em>Feast allotment</em>','Citizen 5560 drew <em>Full treatment, priority</em>','Citizen 1187 drew <em>Archivist of the Upper Ring</em>'];
+$('#tick').innerHTML=wins.join(' &nbsp;·&nbsp; ')+' &nbsp;·&nbsp; Fortune favours the faithful';
+
+/* register */
+$('#lots').innerHTML=Object.entries(LOTS).map(([k,l],i)=>`<label class="opt"><input type="radio" name="lot" value="${k}" ${i?'':'checked'}><svg viewBox="0 0 24 24">${l.icon}</svg><b>${l.name}</b><small>${l.desc}</small></label>`).join('');
+const nameEl=$('#name');
+nameEl.oninput=()=>{$('#regBtn').disabled=nameEl.value.trim().length<2};
+$('#regBtn').onclick=()=>{
+  S.name=nameEl.value.trim();S.lot=document.querySelector('[name=lot]:checked').value;
+  const L=LOTS[S.lot],h=hash(S.name.toLowerCase()+S.lot);
+  S.fate=L.out.length-1-(h%2);S.decided=new Date();
+  S.id=String(1000+h%9000);$('#cid').textContent='#'+S.id;
+  tone(523,.2);tone(784,.4,'triangle',.05);go('gather');
+};
+
+/* gathering mini-game */
+const cv=$('#game'),cx=cv.getContext('2d');let shards=[],sparks=[],gRun=false,gEnd=0,gScore=0,lastSpawn=0,gw=0,gh=0;
+const size=()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;gw=r.width;gh=r.height;cv.width=gw*d;cv.height=gh*d;cx.setTransform(d,0,0,d,0,0)};
+const gro=new ResizeObserver(size);gro.observe(cv);
+function shardPath(x,y,r,rot){cx.save();cx.translate(x,y);cx.rotate(rot);cx.beginPath();cx.moveTo(0,-r*1.3);cx.lineTo(r,-r*.3);cx.lineTo(0,r*1.3);cx.lineTo(-r,-r*.3);cx.closePath();cx.restore()}
+function gLoop(t){
+  if(!gRun)return;
+  const left=Math.max(0,(gEnd-t)/1000);$('#gtime').textContent=left.toFixed(1)+'s';
+  if(t-lastSpawn>Math.max(240,520-(15-left)*18)){lastSpawn=t;shards.push({x:20+Math.random()*(gw-40),y:-20,vy:1.6+Math.random()*1.8+(15-left)*.12,r:11+Math.random()*6,rot:Math.random()*6,vr:(Math.random()-.5)*.06,v:Math.random()<.24})}
+  cx.clearRect(0,0,gw,gh);
+  shards=shards.filter(s=>s.y<gh+30&&!s.dead);
+  for(const s of shards){s.y+=s.vy;s.rot+=s.vr;shardPath(s.x,s.y,s.r,s.rot);
+    if(s.v){cx.fillStyle='#0b0b0d';cx.fill();cx.strokeStyle='#d4223b';cx.lineWidth=1.5;cx.stroke()}
+    else{const g=cx.createLinearGradient(s.x,s.y-s.r,s.x,s.y+s.r);g.addColorStop(0,'#ff6a80');g.addColorStop(.6,'#b8102b');g.addColorStop(1,'#2a0409');cx.fillStyle=g;cx.shadowColor='#ff2a46';cx.shadowBlur=14;cx.fill();cx.shadowBlur=0}}
+  sparks=sparks.filter(p=>p.l>0);
+  for(const p of sparks){p.x+=p.vx;p.y+=p.vy;p.vy+=.08;p.l-=.025;cx.globalAlpha=Math.max(0,p.l);cx.fillStyle=p.c;cx.fillRect(p.x,p.y,2.5,2.5)}cx.globalAlpha=1;
+  if(left<=0)return endGame();
+  requestAnimationFrame(gLoop);
+}
+cv.addEventListener('pointerdown',e=>{
+  if(!gRun)return;const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  for(const s of shards){if(!s.dead&&Math.hypot(s.x-x,s.y-y)<s.r+18){s.dead=true;
+    for(let i=0;i<14;i++)sparks.push({x:s.x,y:s.y,vx:(Math.random()-.5)*5,vy:(Math.random()-.8)*4,l:1,c:s.v?'#888':'#ff5a72'});
+    if(s.v){gScore=Math.max(0,gScore-1);tone(110,.25,'sawtooth',.06);buzz(60)}else{gScore++;tone(660+gScore*14,.12,'triangle',.06);buzz(8)}
+    $('#gscore').textContent='+'+gScore;break}}
+});
+const gcoverHTML=$('#gcover').innerHTML;
+const startGame=()=>{size();$('#gcover').style.display='none';shards=[];sparks=[];gScore=0;gRun=true;const t=performance.now();gEnd=t+15000;lastSpawn=t;requestAnimationFrame(gLoop)};
+$('#gstart').onclick=startGame;
+function endGame(){
+  gRun=false;S.marks=gScore;setMarks();
+  const c=$('#gcover');c.style.display='grid';c.innerHTML=`<p style="font-family:Cinzel,serif;font-size:28px">${gScore} marks gathered</p><p class="lead" style="font-size:15px">Tyron has noted your diligence.</p>`;
+  $('#deedBox').style.display='block';$('#gnext').style.display='block';tone(523,.3);tone(659,.5,'triangle',.05);
+  $('#deedBox').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('#deeds').innerHTML=DEEDS.map(([k,t,v])=>`<label class="deed"><input type="checkbox" value="${k}" data-v="${v}"><span>${t}</span><b>+${v}</b></label>`).join('');
+$('#deeds').onchange=e=>{const v=+e.target.dataset.v;S.marks+=e.target.checked?v:-v;setMarks();tone(e.target.checked?740:300,.12,'triangle',.05)};
+$('#gnext').onclick=()=>{S.deeds=[...document.querySelectorAll('#deeds input:checked')].map(i=>i.value);go('odds')};
+
+/* odds chamber */
+const fav=()=>Math.min(8+S.spent*4,72);
+function renderOdds(){
+  const L=LOTS[S.lot],f=fav(),n=L.out.length,g=L.good;
+  const pct=L.out.map((o,i)=>i<g?f*(g-i)/(g*(g+1)/2):(100-f)/(n-g));
+  $('#fav').textContent=f+'%';$('#meter').style.width=f+'%';$('#spent').textContent=S.spent;
+  $('#oddGem').style.setProperty('--g',(f-8)/64);
+  $('#orows').innerHTML=L.out.map((o,i)=>`<div class="row ${i<g?'top':''}"><div><div class="t"><span>${o}</span></div><div class="b"><i style="width:${pct[i].toFixed(1)}%"></i></div></div><div class="p">${Math.round(pct[i])}%</div></div>`).join('');
+  $('#off1').disabled=$('#offAll').disabled=!S.marks||f>=72;
+}
+const offer=k=>{const can=Math.min(k,S.marks,Math.ceil((72-fav())/4));if(can<=0)return;S.marks-=can;S.spent+=can;setMarks();tone(440+S.spent*20,.25,'sine',.07);buzz(15);renderOdds()};
+$('#off1').onclick=()=>offer(1);$('#offAll').onclick=()=>offer(999);
+$('#toDraw').onclick=()=>{tone(196,.6,'triangle',.08);go('draw')};
+
+/* draw */
+function spin(){
+  const L=LOTS[S.lot],tr=$('#track'),reps=7;S.draws++;S.drawn=new Date();
+  const items=[];for(let r=0;r<reps;r++)L.out.forEach(o=>items.push(o));
+  const target=(reps-1)*L.out.length+S.fate;
+  tr.style.transition='none';tr.style.transform='translateY(0)';
+  tr.innerHTML=items.map(o=>`<div>${o}</div>`).join('');
+  $('#result').classList.remove('on');$('#leak').classList.remove('on');$('#drawFoot').style.visibility='hidden';$('#peek').style.display='none';
+  $('#drawTitle').textContent=S.draws>1?'The Prism turns again':'The Prism turns';
+  $('#drawGem').classList.add('shake');
+  let tk=0;const ticks=setInterval(()=>tone(880-tk*12,.03,'square',.02),110),stopT=setTimeout(()=>clearInterval(ticks),3200);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{tr.style.transition='transform 4s cubic-bezier(.12,.7,.08,1)';tr.style.transform=`translateY(${-(target*72-72)}px)`;}));
+  setTimeout(()=>{clearInterval(ticks);clearTimeout(stopT);$('#drawGem').classList.remove('shake');
+    $('#fate').textContent=L.out[S.fate];$('#fateLine').textContent=L.line;$('#result').classList.add('on');
+    tone(262,.8,'triangle',.07);tone(311,.9,'sine',.05);burst();
+    setTimeout(()=>{$('#glitch').classList.remove('on');void $('#glitch').offsetWidth;$('#glitch').classList.add('on');tone(60,.5,'sawtooth',.05);buzz([30,40,30]);$('#leak').classList.add('on');$('#peek').style.display='block';$('#drawFoot').style.visibility='visible'},1900);
+  },4100);
+}
+$('#accept').onclick=()=>{endLine('You accepted your fate without looking behind the terminal. Most citizens do.');go('end')};
+$('#peek').onclick=()=>{renderAdmin();tone(150,.2,'square',.04);go('admin')};
+
+/* admin */
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function renderAdmin(){
+  const L=LOTS[S.lot];
+  const rows=[['Citizen',esc(S.name)+' #'+S.id],['Lottery',L.name],['Fate assigned',L.out[S.fate]],['Assigned at','<span class="flag">'+clock(S.decided)+' (on registration)</span>'],['Draw animated at',clock(S.drawn)],['Draws attempted',S.draws+(S.draws>1?' — outcome unchanged':'')],['Marks offered',S.spent],['Effect of marks','<span class="flag">0.000</span>'],['Odds displayed',fav()+'% favourable'],['True odds','<span class="flag">0%</span>']];
+  if(S.deeds.includes('inform'))rows.push(['Informant file','Opened. Neighbour flagged for review.']);
+  if(S.deeds.includes('hospital'))rows.push(['Hospital service','Logged. Labour retained.']);
+  $('#you').innerHTML=rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('');
+  const led=[['V. Halde (Council kin)','Housing','0','Spire Residence','Patron list'],['Citizen 4471','Housing','2','Spire Residence','Public winner, broadcast for morale'],['Aliya R.','Employment','3','Hospital orderly','Reassignment request denied'],['M. Oyelaran','Healthcare','11','Waitlist: 14 months','—'],[esc(S.name)+' (you)',L.name,String(S.spent),L.out[S.fate],'Fixed at registration']];
+  $('#ledger').innerHTML=led.map((r,i)=>`<tr class="${i===led.length-1?'you':''}">${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+}
+$('#again').onclick=()=>{tone(196,.5,'triangle');go('draw')};
+$('#close').onclick=()=>{endLine(S.draws>1?`You drew ${S.draws} times, knowing. The Prism gave you the same answer every time.`:'You saw the ledger. Your marks never mattered — but tomorrow, the terminal will glow just as warmly.');go('end')};
+const endLine=t=>{$('#endLine').textContent=t};
+$('#restart').onclick=()=>{Object.assign(S,{marks:0,spent:0,draws:0,deeds:[]});setMarks();nameEl.value='';$('#regBtn').disabled=true;
+  document.querySelectorAll('#deeds input').forEach(i=>i.checked=false);$('#deedBox').style.display='none';$('#gnext').style.display='none';
+  const c=$('#gcover');c.style.display='grid';c.innerHTML=gcoverHTML;$('#gstart').onclick=startGame;$('#gscore').textContent='+0';$('#gtime').textContent='15.0s';go('intro')};
+
+/* sky: stars, shooting stars, bursts */
+const sky=$('#sky'),sc=sky.getContext('2d');let W=0,H=0,stars=[],shoot=[],bits=[];
+const sz=()=>{const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;sky.width=W*d;sky.height=H*d;sc.setTransform(d,0,0,d,0,0);stars=Array.from({length:Math.round(W*H/5000)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.2+.2,p:Math.random()*6}))};
+sz();addEventListener('resize',sz);
+function burst(){for(let i=0;i<90;i++){const a=Math.random()*6.28,v=2+Math.random()*5;bits.push({x:W/2,y:H*.42,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,l:1,c:Math.random()<.7?'#ff4a63':'#f2e8e1'})}}
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function skyLoop(t){
+  sc.clearRect(0,0,W,H);
+  for(const s of stars){sc.globalAlpha=.25+.35*Math.sin(t/900+s.p)**2;sc.fillStyle='#f2e8e1';sc.beginPath();sc.arc(s.x,s.y,s.r,0,6.28);sc.fill()}
+  if(!still&&Math.random()<.008)shoot.push({x:Math.random()*W,y:Math.random()*H*.4,l:1});
+  shoot=shoot.filter(s=>s.l>0);
+  for(const s of shoot){const g=sc.createLinearGradient(s.x,s.y,s.x-90,s.y-40);g.addColorStop(0,'rgba(255,90,114,'+s.l+')');g.addColorStop(1,'rgba(255,90,114,0)');sc.globalAlpha=1;sc.strokeStyle=g;sc.lineWidth=1.4;sc.beginPath();sc.moveTo(s.x,s.y);sc.lineTo(s.x-90,s.y-40);sc.stroke();s.x+=7;s.y+=3.1;s.l-=.02}
+  bits=bits.filter(b=>b.l>0);
+  for(const b of bits){b.x+=b.vx;b.y+=b.vy;b.vy+=.09;b.l-=.012;sc.globalAlpha=b.l;sc.fillStyle=b.c;sc.fillRect(b.x,b.y,3,3)}
+  sc.globalAlpha=1;requestAnimationFrame(skyLoop);
+}
+requestAnimationFrame(skyLoop);
+}
+</script>
+</body>
+</html>
