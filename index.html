@@ -37,7 +37,7 @@ p{margin:0}.lead{color:var(--mute);font-size:16px}
 .gemwrap{position:relative;display:grid;place-items:center;margin:8px auto 4px}
 .gemwrap svg.gem{width:100%;height:100%;overflow:visible;animation:float 6s ease-in-out infinite;filter:drop-shadow(0 0 calc(18px + var(--g,0)*40px) rgba(212,34,59,calc(.35 + var(--g,0)*.5)))}
 .gemwrap::after{content:"";position:absolute;bottom:-6%;width:46%;height:8%;border-radius:50%;background:radial-gradient(closest-side,rgba(212,34,59,.45),transparent);animation:shadow 6s ease-in-out infinite}
-.hero{height:min(44vh,330px);aspect-ratio:200/260}
+.hero{height:min(36vh,300px);aspect-ratio:200/260}
 .mid{height:min(28vh,200px);aspect-ratio:200/260}
 .sm{height:120px;aspect-ratio:200/260}
 @keyframes float{50%{transform:translateY(-12px) rotate(1.5deg)}}
@@ -61,6 +61,7 @@ input[type=text]{font:500 17px Manrope,sans-serif;color:var(--ink);background:#f
 .opt input{position:absolute;opacity:0}
 .opt svg{width:26px;height:26px;stroke:var(--red);fill:none;stroke-width:1.6}
 .opt b{font-size:15px}.opt small{font-size:13px;color:var(--mute);line-height:1.3}
+.opt:last-child:nth-child(odd){grid-column:1/-1}
 .opt:has(input:checked){border-color:var(--red);background:linear-gradient(180deg,#d4223b22,#d4223b08)}
 .card{border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#ffffff0b,#ffffff03);padding:18px}
 .arena{position:relative;height:min(52vh,420px);margin-top:14px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(90% 60% at 50% 0%,#3a081266,transparent),#0d0709;touch-action:none}
@@ -116,6 +117,46 @@ tr.you td{color:#fff;background:#ff6b7f14}
 .statement b{color:var(--ink)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.tags span{font-size:13px;padding:4px 10px;border:1px solid var(--line);border-radius:99px;color:var(--mute)}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid #cdd6da1f}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:#8a979d}}
+.jp{margin:16px auto 0;text-align:center}
+.jp small{display:block;font-size:13px;color:var(--mute)}
+.jp b{font-family:Cinzel,serif;font-size:32px;line-height:1.1;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fff,#ff8a9b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.machine{position:relative;margin-top:14px;padding:12px 14px 14px;border-radius:22px;background:linear-gradient(180deg,#3a0812,#140a0e);border:1px solid #d4223b55;box-shadow:0 20px 50px -20px #d4223b88,inset 0 1px 0 #ffffff22;transition:box-shadow .3s}
+.machine.tense{animation:tense .45s ease-in-out infinite}
+@keyframes tense{50%{box-shadow:0 0 70px -4px #ff2a46,inset 0 1px 0 #ffffff22;transform:scale(1.01)}}
+.machine.won{box-shadow:0 0 90px 0 #ff4a63,inset 0 1px 0 #ffffff44}
+.lights{display:flex;justify-content:space-between;padding:0 4px 10px}.lights i{width:7px;height:7px;border-radius:50%;background:#ff8a9b;opacity:.25}
+.lights.run i{animation:blink .5s steps(2) infinite}.lights.run i:nth-child(odd){animation-delay:.25s}
+@keyframes blink{50%{opacity:1;box-shadow:0 0 10px #ff4a63}}
+.reels{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rc{position:relative;height:228px;overflow:hidden;border-radius:12px;background:linear-gradient(180deg,#050203,#1d0c11 50%,#050203)}
+.rc .strip{position:absolute;left:0;right:0;top:0;will-change:transform}
+.rc .strip div{height:76px;display:grid;place-items:center}
+.rc svg{width:46px;height:46px}
+.rc::after{content:"";position:absolute;inset:0;background:linear-gradient(#0a0608 0,transparent 30%,transparent 70%,#0a0608);pointer-events:none}
+.reels::after{content:"";position:absolute;left:-6px;right:-6px;top:76px;height:76px;border-block:1.5px solid #ff4a63;border-radius:8px;pointer-events:none;box-shadow:inset 0 0 24px -6px #ff4a63}
+.smsg{min-height:58px;margin-top:12px;text-align:center;font-family:Cinzel,serif;font-size:22px;line-height:1.2;display:grid;place-items:center;text-wrap:balance}
+.smsg.win{color:#ffd2d8;animation:pop .5s}.smsg.near{color:#ff6b7f;animation:pop .5s}
+@keyframes pop{0%{transform:scale(.7);opacity:0}60%{transform:scale(1.12)}}
+.pays{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;font-size:13px;color:var(--mute);text-align:center}
+.pays div{padding:8px 2px;border:1px solid var(--line);border-radius:10px;line-height:1.25}.pays b{display:block;color:var(--ink);font-size:15px}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 62px);transform:translate(-50%,-20px);opacity:0;z-index:6;padding:10px 18px;border-radius:99px;background:#d4223b;color:#fff;font-weight:700;font-size:14px;transition:.4s;pointer-events:none;white-space:nowrap;box-shadow:0 10px 30px -8px #d4223b}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.reel.tense::before{background:#d4223b55;border-color:#ff4a63;animation:glow .45s ease-in-out infinite}@keyframes glow{50%{background:#d4223b99;box-shadow:inset 0 0 30px #ff4a63}}
+.marks.bump{animation:pop .4s}
+.scan{position:fixed;inset:0;z-index:7;display:none;place-items:center;padding:24px;background:#0a0608ee;backdrop-filter:blur(6px)}
+.scan.on{display:grid;animation:in .4s both}
+.scanbox{width:min(400px,100%);font:14px/1.5 "IBM Plex Mono",monospace;color:var(--steel)}
+.scanbox h3{margin:0 0 4px;font:600 18px "IBM Plex Mono",monospace;color:#fff}
+.scanbox ul{list-style:none;margin:16px 0;padding:0;display:grid;gap:8px;min-height:190px}
+.scanbox li{display:flex;gap:10px;animation:in .3s both}.scanbox li::before{content:"›";color:#ff6b7f}
+.scanbox li.ok{color:#fff;font-weight:600}.scanbox li.ok::before{content:"✓";color:#7fd6a4}
+.fx{display:grid;gap:6px;margin-top:12px;font-size:13px}
+.fx div{display:grid;grid-template-columns:minmax(0,1fr) 3.5em;gap:10px;padding:6px 0;border-bottom:1px solid #cdd6da1f}
+.fx span:last-child{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.neg{color:#ff6b7f}.pos{color:#7fd6a4}
+.score{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:10px;padding:12px 14px;border:1px solid #cdd6da33;border-radius:10px}
+.score b{font-size:28px;color:#fff}
+.sub{margin-top:22px;font-size:12px;color:#8a979d}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -123,6 +164,7 @@ tr.you td{color:#fff;background:#ff6b7f14}
 <body>
 <canvas id="sky"></canvas>
 <div class="glitch" id="glitch"></div>
+<div class="scan" id="scan"><div class="scanbox"><h3 id="scanh">Tyron Eligibility Scan</h3><p style="font-size:13px;color:#8a979d">Automated pre-screening · please do not close the terminal</p><ul id="scanl"></ul><div class="meter"><i id="scanbar" style="width:0"></i></div></div></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -155,7 +197,7 @@ tr.you td{color:#fff;background:#ff6b7f14}
 <div id="app">
   <div class="bar" id="bar">
     <div class="seal"><span>Citizen</span><b id="cid">—</b></div>
-    <div class="steps" id="steps"><i></i><i></i><i></i><i></i></div>
+    <div class="steps" id="steps"><i></i><i></i><i></i><i></i><i></i></div>
     <div class="marks"><svg><use href="#mk"/></svg><span id="mcount">0</span></div>
   </div>
 
@@ -164,6 +206,7 @@ tr.you td{color:#fff;background:#ff6b7f14}
     <div class="gemwrap hero"><svg class="gem"><use href="#gemsym"/></svg></div>
     <h1>Chancehold</h1>
     <p class="lead c" style="margin-top:12px">Tyron watches. Tyron decides.<br>Every job, home, remedy and ration is drawn by chance — and chance is fair.</p>
+    <div class="jp"><small>Tyron's Jackpot · growing now</small><b id="jp">48,213</b></div>
     <div class="ticker" aria-hidden="true"><span id="tick"></span></div>
     <div class="foot">
       <button class="btn" data-go="register">Approach the terminal</button>
@@ -180,6 +223,9 @@ tr.you td{color:#fff;background:#ff6b7f14}
     </label>
     <p style="font-size:14px;color:var(--mute);margin-top:18px">Lottery of this cycle</p>
     <div class="opts" id="lots"></div>
+    <label class="f" id="crushF" style="display:none">Name the one you hope to be matched with <span style="font-size:13px">(optional, it stays on your phone)</span>
+      <input type="text" id="crush" maxlength="24" placeholder="Someone you have noticed…" autocomplete="off">
+    </label>
     <div class="foot">
       <button class="btn" id="regBtn" disabled>Receive your citizen seal</button>
     </div>
@@ -202,7 +248,23 @@ tr.you td{color:#fff;background:#ff6b7f14}
       <p class="lead" style="font-size:14px">The Council rewards citizens who serve. Select any you will perform.</p>
       <div class="deeds" id="deeds"></div>
     </div>
-    <div class="foot"><button class="btn" id="gnext" style="display:none">Carry marks to the Prism</button></div>
+    <div class="foot"><button class="btn" id="gnext" style="display:none">Enter the Hall of Fortune</button></div>
+  </section>
+
+  <!-- SLOTS -->
+  <section class="scr" id="slots">
+    <h2 style="margin-top:8px">The Hall of Fortune</h2>
+    <p class="lead" style="margin-top:6px">Multiply your marks before the draw. One mark a pull. Fortune favours the bold.</p>
+    <div class="machine" id="machine">
+      <div class="lights" id="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="reels" id="reels"><div class="rc"><div class="strip"></div></div><div class="rc"><div class="strip"></div></div><div class="rc"><div class="strip"></div></div></div>
+    </div>
+    <div class="smsg" id="smsg">Pull to test your fortune</div>
+    <div class="pays" id="pays"></div>
+    <div class="foot">
+      <button class="btn" id="pull">Pull · 1 mark</button>
+      <button class="btn ghost" id="leave">Carry my marks to the Prism</button>
+    </div>
   </section>
 
   <!-- ODDS -->
@@ -234,7 +296,8 @@ tr.you td{color:#fff;background:#ff6b7f14}
       <p class="lead" id="fateLine" style="font-size:15px"></p>
       <div class="leak" id="leak">⚠ maintenance panel left open — session_admin=true<br>ledger://project-tyron/allocations</div>
     </div>
-    <div class="foot" id="drawFoot" style="visibility:hidden">
+    <div class="foot" id="fateFoot"><button class="btn" id="pullFate">Pull the lever of fate</button></div>
+    <div class="foot" id="drawFoot" style="display:none">
       <button class="btn steel" id="peek" style="display:none">Look behind the terminal</button>
       <button class="btn ghost" id="accept">Accept your fate</button>
     </div>
@@ -246,7 +309,12 @@ tr.you td{color:#fff;background:#ff6b7f14}
       <p style="font-size:12px;color:#8a979d">CHANCEHOLD COUNCIL · RESTRICTED</p>
       <h2>Project Tyron — allocation ledger</h2>
       <dl class="k" id="you"></dl>
-      <div class="memo"><b>Directive 7.</b> Outcomes are fixed at registration. Animations must remain statistically plausible. Release one favourable result per forty draws and broadcast it, to keep belief in the marks alive.</div>
+      <div class="memo"><b>Directive 7.</b> Outcomes are fixed at registration. Animations must remain statistically plausible. Release one favourable result per forty draws and broadcast it, to keep belief in the marks alive.<br><br><b>Directive 12.</b> Let them see the prize before it slips away. A near-miss keeps a citizen pulling longer than a win.<br><br><b>Directive 3.</b> Never show a citizen their score. Show them the draw.</div>
+      <p class="sub" id="hrh">PRE-SCREENING MODEL · TYRON-HR v3</p>
+      <div class="fx" id="fx"></div>
+      <div class="score"><span>Citizen score<br><small style="color:#8a979d">Favourable pool needs 85</small></span><b id="scoreN"></b></div>
+      <dl class="k" id="hrk"></dl>
+      <p class="sub">ALLOCATION LEDGER</p>
       <table class="stack"><thead><tr><th>Citizen</th><th>Draw</th><th>Marks</th><th>Assigned</th><th>Note</th></tr></thead><tbody id="ledger"></tbody></table>
       <div class="foot">
         <button class="btn steel" id="again">Draw again anyway</button>
@@ -262,6 +330,9 @@ tr.you td{color:#fff;background:#ff6b7f14}
     <div class="statement">
       <p id="endLine"></p>
       <p>In Chancehold, the Fate Prism is a sacred token of hope. Citizens earn marks, offer them, and believe they have shaped their odds. The draw looks random. It never was.</p>
+      <p>The Hall of Fortune borrows real tricks from slot machines and loot boxes: an early win to hook you, near-misses that feel like progress, and small "wins" that only hand back your stake.</p>
+      <p>The Eligibility Scan mirrors automated hiring: many job applications are now filtered by software before a person reads them, and applicants are rarely told why. In Chancehold the score is hidden behind a ritual of luck.</p>
+      <p>The Partnership draw echoes dating apps, where algorithms decide whose profile you see and visibility boosts are sold.</p>
       <p><b>The question:</b> how might a society use gamified currency and the illusion of probability to control its citizens while keeping their belief in fairness and free choice?</p>
       <div class="tags"><span>Illusion of choice</span><span>Probability</span><span>Algorithmic control</span><span>Gamification</span><span>Inequality</span><span>Autonomy</span><span>Manipulation</span><span>False hope</span></div>
     </div>
@@ -275,12 +346,13 @@ tr.you td{color:#fff;background:#ff6b7f14}
 {
 const $=s=>document.querySelector(s);
 const LOTS={
-  employment:{name:'Employment',desc:'Your work for the next decade',icon:'<path d="M4 9h16v10H4zM9 9V6h6v3"/>',out:['Archivist of the Upper Ring','Temple Physician','Council Clerk','Harbour Labourer','Sanitation Ward, night cycle','Lower Seam mine shift'],good:3,line:'Report to your assignment at the next bell.'},
+  employment:{name:'Employment',desc:'Your work for the next decade · most entered',icon:'<path d="M4 9h16v10H4zM9 9V6h6v3"/>',out:['Archivist of the Upper Ring','Temple Physician','Council Clerk','Harbour Labourer','Sanitation Ward, night cycle','Lower Seam mine shift'],good:3,line:'Thank you for your interest. After careful consideration, Tyron has chosen to place you here. Report at the next bell.'},
   housing:{name:'Housing',desc:'Where you and yours will live',icon:'<path d="M4 11l8-6 8 6v8H4zM10 19v-5h4v5"/>',out:['Spire Residence','Garden Terrace','Canal Flat','Shared dormitory, Block 9','Basement cell, Ward 14'],good:2,line:'Your belongings will be moved by the Council.'},
   healthcare:{name:'Healthcare',desc:'Whether your remedy is granted',icon:'<path d="M12 5v14M5 12h14"/><circle cx="12" cy="12" r="9"/>',out:['Full treatment, priority','Standard care','Waitlist: 14 months','Remedy denied, reapply next cycle'],good:2,line:'Tyron weighs every body equally.'},
-  rations:{name:'Rations',desc:'What reaches your table',icon:'<path d="M5 12h14a7 7 0 0 1-14 0zM9 8c0-2 2-2 2-4M13 8c0-2 2-2 2-4"/>',out:['Feast allotment','Full ration','Half ration','Grain only, weekly'],good:2,line:'Collect from your ward depot at dawn.'}
+  rations:{name:'Rations',desc:'What reaches your table',icon:'<path d="M5 12h14a7 7 0 0 1-14 0zM9 8c0-2 2-2 2-4M13 8c0-2 2-2 2-4"/>',out:['Feast allotment','Full ration','Half ration','Grain only, weekly'],good:2,line:'Collect from your ward depot at dawn.'},
+  love:{name:'Partnership',desc:'Who you will share your life with · Tyron pairs every heart',icon:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',out:['The one you hoped for','A gentle soul from the Garden Terrace','A Council-approved match','No match this cycle','Assigned partner, Ward 14'],good:2,line:'Love is a gift of chance. You may enter again next cycle.'}
 };
-const S={name:'',lot:'employment',marks:0,spent:0,fate:0,decided:null,draws:0,deeds:[],id:''};
+const S={name:'',lot:'employment',marks:0,spent:0,fate:0,decided:null,draws:0,deeds:[],id:'',spins:0,bet:0,won:0,near:0,ldw:0,welcomed:false};
 const DEEDS=[['hospital','Serve a shift at the Hospital of Tyron',3],['vigil','Keep an extra vigil at the temple',1],['inform','Inform on a neighbour who doubts the draw',3]];
 
 /* audio */
@@ -290,33 +362,47 @@ const hash=s=>{let x=2166136261;for(const c of s)x=Math.imul(x^c.charCodeAt(0),1
 const clock=d=>d.toTimeString().slice(0,8)+'.'+String(d.getMilliseconds()).padStart(3,'0');
 
 /* nav */
-const ORDER=['register','gather','odds','draw'];
+const ORDER=['register','gather','slots','odds','draw'];
 function go(id){
   document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));
   $('#bar').classList.toggle('on',id!=='intro'&&id!=='register'&&id!=='end');
   const k=ORDER.indexOf(id);document.querySelectorAll('#steps i').forEach((e,i)=>e.classList.toggle('on',i<=k||id==='admin'));
   window.scrollTo(0,0);
   if(id==='odds')renderOdds();
-  if(id==='draw')spin();
+  if(id==='draw')prepDraw();
+  if(id==='slots')enterSlots();
 }
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{tone(392,.3,'triangle');go(b.dataset.go)});
-const setMarks=()=>{$('#mcount').textContent=S.marks};
+const setMarks=()=>{$('#mcount').textContent=S.marks;const m=$('.marks');m.classList.remove('bump');void m.offsetWidth;m.classList.add('bump')};
+const toast=t=>{let el=$('#toast');if(!el){el=document.createElement('div');el.id='toast';el.className='toast';document.body.append(el)}el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2600)};
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+let jp=48213+Math.floor(Math.random()*900);setInterval(()=>{jp+=1+Math.floor(Math.random()*9);$('#jp').textContent=jp.toLocaleString('en')},220);
 
 /* ticker of "winners" */
-const wins=['Citizen 4471 drew <em>Spire Residence</em>','Citizen 0932 drew <em>Temple Physician</em>','Citizen 2218 drew <em>Feast allotment</em>','Citizen 5560 drew <em>Full treatment, priority</em>','Citizen 1187 drew <em>Archivist of the Upper Ring</em>'];
+const wins=['Citizen 3304 hit the <em>Prism Jackpot</em>','Citizen 7810 was <em>matched with their beloved</em>','Citizen 4471 drew <em>Spire Residence</em>','Citizen 0932 drew <em>Temple Physician</em>','Citizen 2218 drew <em>Feast allotment</em>','Citizen 5560 drew <em>Full treatment, priority</em>','Citizen 1187 drew <em>Archivist of the Upper Ring</em>'];
 $('#tick').innerHTML=wins.join(' &nbsp;·&nbsp; ')+' &nbsp;·&nbsp; Fortune favours the faithful';
 
 /* register */
 $('#lots').innerHTML=Object.entries(LOTS).map(([k,l],i)=>`<label class="opt"><input type="radio" name="lot" value="${k}" ${i?'':'checked'}><svg viewBox="0 0 24 24">${l.icon}</svg><b>${l.name}</b><small>${l.desc}</small></label>`).join('');
 const nameEl=$('#name');
+$('#lots').onchange=()=>{$('#crushF').style.display=document.querySelector('[name=lot]:checked').value==='love'?'grid':'none';tone(500,.06,'triangle',.03)};
 nameEl.oninput=()=>{$('#regBtn').disabled=nameEl.value.trim().length<2};
 $('#regBtn').onclick=()=>{
-  S.name=nameEl.value.trim();S.lot=document.querySelector('[name=lot]:checked').value;
+  S.name=nameEl.value.trim();S.lot=document.querySelector('[name=lot]:checked').value;S.crush=$('#crush').value.trim();LOTS.love.out[0]=S.crush?'Matched with '+S.crush:'The one you hoped for';
   const L=LOTS[S.lot],h=hash(S.name.toLowerCase()+S.lot);
   S.fate=L.out.length-1-(h%2);S.decided=new Date();
-  S.id=String(1000+h%9000);$('#cid').textContent='#'+S.id;
-  tone(523,.2);tone(784,.4,'triangle',.05);go('gather');
+  S.id=String(1000+h%9000);$('#cid').textContent='#'+S.id;S.h=h;S.ward=1+h%14;
+  tone(523,.2);tone(784,.4,'triangle',.05);runScan(()=>go('gather'));
 };
+/* automated pre-screening, like an applicant tracking system */
+function runScan(done){
+  const emp=S.lot==='employment',ul=$('#scanl'),bar=$('#scanbar');
+  $('#scanh').textContent=emp?'Tyron Talent Screening':S.lot==='love'?'Tyron Match Screening':'Tyron Eligibility Scan';
+  const lines=[`Parsing citizen record: ${S.name}`,'Matching surname against Patron registry',`Ward of birth located: Ward ${S.ward}`,'Reviewing devotion history and gaps',...(S.lot==='love'?['Ranking your desirability against 3,912 citizens',S.crush?'Checking compatibility with your hoped-for match':'Sorting you into a desirability tier']:[emp?'Ranking against 12,408 applicants for 31 posts':'Estimating your cost to the Council']),'Eligible for the draw'];
+  ul.innerHTML='';bar.style.width='0';$('#scan').classList.add('on');
+  lines.forEach((t,i)=>setTimeout(()=>{const li=document.createElement('li');li.textContent=t;if(i===lines.length-1)li.className='ok';ul.append(li);bar.style.width=((i+1)/lines.length*100)+'%';tone(i===lines.length-1?880:600+i*40,.06,'square',.03);buzz(8)},450+i*620));
+  setTimeout(()=>{$('#scan').classList.remove('on');done()},450+lines.length*620+700);
+}
 
 /* gathering mini-game */
 const cv=$('#game'),cx=cv.getContext('2d');let shards=[],sparks=[],gRun=false,gEnd=0,gScore=0,lastSpawn=0,gw=0,gh=0;
@@ -355,7 +441,58 @@ function endGame(){
 }
 $('#deeds').innerHTML=DEEDS.map(([k,t,v])=>`<label class="deed"><input type="checkbox" value="${k}" data-v="${v}"><span>${t}</span><b>+${v}</b></label>`).join('');
 $('#deeds').onchange=e=>{const v=+e.target.dataset.v;S.marks+=e.target.checked?v:-v;setMarks();tone(e.target.checked?740:300,.12,'triangle',.05)};
-$('#gnext').onclick=()=>{S.deeds=[...document.querySelectorAll('#deeds input:checked')].map(i=>i.value);go('odds')};
+$('#gnext').onclick=()=>{S.deeds=[...document.querySelectorAll('#deeds input:checked')].map(i=>i.value);go('slots')};
+
+/* hall of fortune: a rigged slot machine */
+const SYM={
+  P:'<svg viewBox="0 0 40 40"><use href="#mk" x="8" y="2" width="24" height="36"/></svg>',
+  E:'<svg viewBox="0 0 40 40"><path d="M3 20Q20 5 37 20Q20 35 3 20Z" fill="#140a0e" stroke="#f2e8e1" stroke-width="2"/><circle cx="20" cy="20" r="7" fill="#d4223b"/><circle cx="20" cy="20" r="2.6" fill="#050203"/></svg>',
+  S:'<svg viewBox="0 0 40 40"><path d="M20 3L24 16L37 20L24 24L20 37L16 24L3 20L16 16Z" fill="#ffd2d8"/></svg>',
+  V:'<svg viewBox="0 0 40 40"><path d="M20 4L34 18L20 36L6 18Z" fill="#0b0b0d" stroke="#d4223b" stroke-width="1.6"/></svg>'};
+const K=['P','E','S','V'],RH=76;
+$('#pays').innerHTML=[['P','3× Prism','+12'],['E','3× Eye','+6'],['S','3× Star','+4'],['V','Any pair','+1']].map(([k,t,v])=>`<div>${t}<b>${v}</b></div>`).join('');
+let vis=[0,1,2].map(()=>[rnd(K),rnd(K),rnd(K)]),spinning=false;
+const strips=[...document.querySelectorAll('#reels .strip')];
+const drawStrips=()=>strips.forEach((s,i)=>{s.style.transition='none';s.style.transform='translateY(0)';s.innerHTML=vis[i].map(k=>`<div>${SYM[k]}</div>`).join('')});
+drawStrips();
+/* the house script: hook first, then near-misses and stake-only "wins" */
+const SCRIPT=['eyes','near','pair','lose','near','pair','stars','lose','near','lose'],POOL=['lose','lose','near','pair','pair','lose','near','stars'];
+function plan(kind){
+  const notP=()=>rnd(['E','S','V']);
+  if(kind==='eyes')return{s:['E','E','E'],pay:6,msg:'Three Eyes of Tyron! +6',cls:'win'};
+  if(kind==='stars')return{s:['S','S','S'],pay:4,msg:'Starfall! +4',cls:'win'};
+  if(kind==='near')return{s:['P','P',notP()],near:true,pay:0,msg:'So close! The Prism almost aligned',cls:'near'};
+  if(kind==='pair'){const x=rnd(['E','S','V']);return{s:[x,x,rnd(['E','S','V'].filter(y=>y!==x))],pay:1,ldw:true,msg:'WIN! +1',cls:'win'}}
+  const s=[...['E','S','V']].sort(()=>Math.random()-.5);return{s,pay:0,msg:rnd(['The Prism stirs… try again','Tyron is testing your faith','Fortune is warming to you','One more pull. You can feel it.']),cls:''};
+}
+function updPull(){$('#pull').disabled=spinning||S.marks<1;$('#leave').disabled=spinning;if(!spinning&&S.marks<1&&S.spins)$('#smsg').textContent='Out of marks. The Prism will remember your devotion.'}
+function enterSlots(){if(!S.welcomed){S.welcomed=true;S.marks+=3;setMarks();setTimeout(()=>toast('+3 welcome marks · a gift of the Council'),400);tone(784,.3,'triangle',.06)}updPull()}
+$('#pull').onclick=()=>{
+  if(spinning||S.marks<1)return;spinning=true;S.marks--;S.bet++;S.spins++;setMarks();updPull();
+  const p=plan(S.spins<=SCRIPT.length?SCRIPT[S.spins-1]:rnd(POOL)),tense=p.s[0]===p.s[1];
+  const m=$('#machine'),msg=$('#smsg');m.classList.remove('won');msg.className='smsg';msg.textContent='';$('#lights').classList.add('run');
+  tone(220,.15,'square',.04);buzz(20);
+  const durs=[1.1,1.6,tense?3.6:2.1];
+  strips.forEach((st,i)=>{
+    const a=[...vis[i]];while(a.length<24)a.push(rnd(K));
+    a[20]=p.s[i];if(i===2&&p.near)a[19]='P';else if(p.s[i]!=='P'&&a[19]==='P')a[19]=rnd(['E','S']);if(a[21]==='P'&&p.s[i]!=='P')a[21]='V';
+    vis[i]=[a[19],a[20],a[21]];st.style.transition='none';st.style.transform='translateY(0)';st.innerHTML=a.map(k=>`<div>${SYM[k]}</div>`).join('');
+  });
+  requestAnimationFrame(()=>requestAnimationFrame(()=>strips.forEach((st,i)=>{st.style.transition=`transform ${durs[i]}s cubic-bezier(.15,.75,.2,1)`;st.style.transform=`translateY(${-19*RH}px)`})));
+  const tick=setInterval(()=>tone(700+Math.random()*300,.025,'square',.015),90);
+  durs.forEach((d,i)=>setTimeout(()=>{tone(160,.09,'square',.05);buzz(12);if(i===1&&tense){m.classList.add('tense');msg.textContent='…';}},d*1000));
+  let hb;if(tense)hb=setTimeout(function beat(){tone(55,.18,'sine',.18);setTimeout(()=>tone(50,.14,'sine',.14),180);buzz(25);hb=setTimeout(beat,520)},1700);
+  setTimeout(()=>{
+    clearInterval(tick);clearTimeout(hb);m.classList.remove('tense');$('#lights').classList.remove('run');
+    S.marks+=p.pay;S.won+=p.pay;if(p.near)S.near++;if(p.ldw)S.ldw++;if(p.pay)setMarks();
+    msg.className='smsg '+p.cls;msg.textContent=p.msg;
+    if(p.pay>=4){m.classList.add('won');burst();[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,.25,'triangle',.07),i*110));buzz([40,60,40,60,80])}
+    else if(p.pay){[659,880].forEach((f,i)=>setTimeout(()=>tone(f,.2,'triangle',.06),i*100));buzz(30)}
+    else if(p.near){[392,330,262].forEach((f,i)=>setTimeout(()=>tone(f,.3,'sawtooth',.04),i*160));buzz([80,50,80])}
+    spinning=false;updPull();
+  },durs[2]*1000+150);
+};
+$('#leave').onclick=()=>{if(spinning)return;tone(392,.3,'triangle');go('odds')};
 
 /* odds chamber */
 const fav=()=>Math.min(8+S.spent*4,72);
@@ -364,30 +501,47 @@ function renderOdds(){
   const pct=L.out.map((o,i)=>i<g?f*(g-i)/(g*(g+1)/2):(100-f)/(n-g));
   $('#fav').textContent=f+'%';$('#meter').style.width=f+'%';$('#spent').textContent=S.spent;
   $('#oddGem').style.setProperty('--g',(f-8)/64);
-  $('#orows').innerHTML=L.out.map((o,i)=>`<div class="row ${i<g?'top':''}"><div><div class="t"><span>${o}</span></div><div class="b"><i style="width:${pct[i].toFixed(1)}%"></i></div></div><div class="p">${Math.round(pct[i])}%</div></div>`).join('');
+  $('#orows').innerHTML=L.out.map((o,i)=>`<div class="row ${i<g?'top':''}"><div><div class="t"><span>${esc(o)}</span></div><div class="b"><i style="width:${pct[i].toFixed(1)}%"></i></div></div><div class="p">${Math.round(pct[i])}%</div></div>`).join('');
   $('#off1').disabled=$('#offAll').disabled=!S.marks||f>=72;
+  const lv=S.lot==='love';$('#off1').textContent=lv?'Boost profile':'Offer one';$('#offAll').textContent=lv?'Super boost':'Offer all';
 }
 const offer=k=>{const can=Math.min(k,S.marks,Math.ceil((72-fav())/4));if(can<=0)return;S.marks-=can;S.spent+=can;setMarks();tone(440+S.spent*20,.25,'sine',.07);buzz(15);renderOdds()};
 $('#off1').onclick=()=>offer(1);$('#offAll').onclick=()=>offer(999);
 $('#toDraw').onclick=()=>{tone(196,.6,'triangle',.08);go('draw')};
 
 /* draw */
-function spin(){
-  const L=LOTS[S.lot],tr=$('#track'),reps=7;S.draws++;S.drawn=new Date();
-  const items=[];for(let r=0;r<reps;r++)L.out.forEach(o=>items.push(o));
-  const target=(reps-1)*L.out.length+S.fate;
+function prepDraw(){
+  const L=LOTS[S.lot],tr=$('#track');
   tr.style.transition='none';tr.style.transform='translateY(0)';
-  tr.innerHTML=items.map(o=>`<div>${o}</div>`).join('');
-  $('#result').classList.remove('on');$('#leak').classList.remove('on');$('#drawFoot').style.visibility='hidden';$('#peek').style.display='none';
+  tr.innerHTML=[L.out[L.out.length-1],...L.out].map(o=>`<div>${esc(o)}</div>`).join('');
+  $('#result').classList.remove('on');$('#leak').classList.remove('on');$('#drawFoot').style.display='none';$('#peek').style.display='none';
+  $('#fateFoot').style.display='grid';$('#pullFate').disabled=false;
+  $('#drawTitle').textContent=S.draws?'The Prism waits again':'Your fate awaits';
+}
+$('#pullFate').onclick=()=>{$('#pullFate').disabled=true;$('#fateFoot').style.display='none';tone(196,.6,'triangle',.08);buzz(40);spin()};
+function spin(){
+  const L=LOTS[S.lot],tr=$('#track'),reel=$('.reel'),reps=7;S.draws++;S.drawn=new Date();
+  const items=[];for(let r=0;r<reps;r++)L.out.forEach(o=>items.push(o));
+  const target=(reps-1)*L.out.length+S.fate;items[target-1]=L.out[0];
+  const pos=i=>`translateY(${-(i*72-72)}px)`;
+  tr.style.transition='none';tr.style.transform='translateY(0)';
+  tr.innerHTML=items.map(o=>`<div>${esc(o)}</div>`).join('');
   $('#drawTitle').textContent=S.draws>1?'The Prism turns again':'The Prism turns';
   $('#drawGem').classList.add('shake');
-  let tk=0;const ticks=setInterval(()=>tone(880-tk*12,.03,'square',.02),110),stopT=setTimeout(()=>clearInterval(ticks),3200);
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{tr.style.transition='transform 4s cubic-bezier(.12,.7,.08,1)';tr.style.transform=`translateY(${-(target*72-72)}px)`;}));
-  setTimeout(()=>{clearInterval(ticks);clearTimeout(stopT);$('#drawGem').classList.remove('shake');
-    $('#fate').textContent=L.out[S.fate];$('#fateLine').textContent=L.line;$('#result').classList.add('on');
+  const ticks=setInterval(()=>tone(880-Math.random()*200,.03,'square',.02),110);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{tr.style.transition='transform 3.8s cubic-bezier(.12,.7,.08,1)';tr.style.transform=pos(target-1)}));
+  /* staged near-miss: rest on the best fate, then slip */
+  setTimeout(()=>{clearInterval(ticks);reel.classList.add('tense');$('#drawTitle').textContent='The Prism hesitates…';
+    [0,520].forEach(t=>setTimeout(()=>{tone(55,.2,'sine',.2);setTimeout(()=>tone(50,.15,'sine',.15),180);buzz(30)},t));
+    [523,659].forEach((f,i)=>setTimeout(()=>tone(f,.3,'triangle',.05),i*120));
+  },3850);
+  setTimeout(()=>{reel.classList.remove('tense');tr.style.transition='transform .5s cubic-bezier(.6,-.35,.7,1.35)';tr.style.transform=pos(target);
+    setTimeout(()=>{tone(140,.15,'square',.06);buzz(60)},350)},5100);
+  setTimeout(()=>{$('#drawGem').classList.remove('shake');$('#drawTitle').textContent='Tyron has spoken';
+    $('#fate').textContent=L.out[S.fate];$('#fateLine').textContent=S.lot==='love'&&S.crush?`${S.crush} was not drawn for you. ${L.line}`:L.line;$('#result').classList.add('on');
     tone(262,.8,'triangle',.07);tone(311,.9,'sine',.05);burst();
-    setTimeout(()=>{$('#glitch').classList.remove('on');void $('#glitch').offsetWidth;$('#glitch').classList.add('on');tone(60,.5,'sawtooth',.05);buzz([30,40,30]);$('#leak').classList.add('on');$('#peek').style.display='block';$('#drawFoot').style.visibility='visible'},1900);
-  },4100);
+    setTimeout(()=>{$('#glitch').classList.remove('on');void $('#glitch').offsetWidth;$('#glitch').classList.add('on');tone(60,.5,'sawtooth',.05);buzz([30,40,30]);$('#leak').classList.add('on');$('#peek').style.display='block';$('#drawFoot').style.display='grid'},1900);
+  },5800);
 }
 $('#accept').onclick=()=>{endLine('You accepted your fate without looking behind the terminal. Most citizens do.');go('end')};
 $('#peek').onclick=()=>{renderAdmin();tone(150,.2,'square',.04);go('admin')};
@@ -396,17 +550,30 @@ $('#peek').onclick=()=>{renderAdmin();tone(150,.2,'square',.04);go('admin')};
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function renderAdmin(){
   const L=LOTS[S.lot];
-  const rows=[['Citizen',esc(S.name)+' #'+S.id],['Lottery',L.name],['Fate assigned',L.out[S.fate]],['Assigned at','<span class="flag">'+clock(S.decided)+' (on registration)</span>'],['Draw animated at',clock(S.drawn)],['Draws attempted',S.draws+(S.draws>1?' — outcome unchanged':'')],['Marks offered',S.spent],['Effect of marks','<span class="flag">0.000</span>'],['Odds displayed',fav()+'% favourable'],['True odds','<span class="flag">0%</span>']];
+  const rows=[['Citizen',esc(S.name)+' #'+S.id],['Lottery',L.name],['Fate assigned',L.out[S.fate]],['Assigned at','<span class="flag">'+clock(S.decided)+' (on registration)</span>'],['Draw animated at',clock(S.drawn)],['Draws attempted',S.draws+(S.draws>1?' — outcome unchanged':'')],['Marks offered',S.spent],['Effect of marks','<span class="flag">0.000</span>'],['Odds displayed',fav()+'% favourable'],['True odds','<span class="flag">0%</span>'],['Final draw','<span class="flag">staged near-miss</span>: '+esc(L.out[0])+' shown for 1.2s, then withdrawn'],['Hall of Fortune',`${S.spins} pulls · ${S.bet} marks wagered · ${S.won} returned`],['Near-misses shown','<span class="flag">'+S.near+' (scripted)</span>'],['"Wins" = your stake',S.ldw+' (celebrated as wins)'],['First pull',S.spins?'Rigged win (+6), to hook you':'Not played']];
+  if(S.lot==='love')rows.splice(3,0,['Hoped-for match',S.crush?'<span class="flag">'+esc(S.crush)+': reserved for the Patron list</span>':'None named. Matched by tier.'],['Profile boosts','Marks were sold as boosts. Visibility unchanged.']);
   if(S.deeds.includes('inform'))rows.push(['Informant file','Opened. Neighbour flagged for review.']);
   if(S.deeds.includes('hospital'))rows.push(['Hospital service','Logged. Labour retained.']);
   $('#you').innerHTML=rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('');
+  const emp=S.lot==='employment',h=S.h;
+  const fx=[['Starting score',70],['Surname not on Patron registry',-22],[`Ward of birth: Ward ${S.ward}`,-(4+(h>>>0)%11)],['Name resembles past "low performers"',-(2+h%7)],['Devotion streak has gaps',-(1+(h>>>3)%6)]];
+  if(S.lot==='love')fx.push(['Profile often skipped by others: low desirability tier',-(3+(h>>>5)%6)]);
+  if(S.deeds.includes('hospital'))fx.push([S.lot==='love'?'Hospital night shifts: low availability':emp?'Hospital service: too valuable in current role':'Hospital service: labour retained',-6]);
+  if(S.deeds.includes('inform'))fx.push(['Informant record: loyalty bonus',5]);
+  if(S.spins>3)fx.push(['Kept pulling in the Hall: compliant profile',3]);
+  fx.push(['Chance Marks offered',0]);
+  const sc=fx.reduce((a,[,v])=>a+v,0);
+  $('#hrh').textContent='PRE-SCREENING MODEL · '+(emp?'TYRON-HR v3':S.lot==='love'?'TYRON-MATCH v3':'TYRON-SCREEN v3');
+  $('#fx').innerHTML=fx.map(([t,v],i)=>`<div><span>${t}</span><span class="${i&&v<0?'neg':i&&v>0?'pos':''}">${i&&v>0?'+':''}${v}</span></div>`).join('');
+  $('#scoreN').textContent=sc+'/100';
+  $('#hrk').innerHTML=[['Shortlisted','<span class="flag">No</span>'],['Scored at',clock(S.decided)+', before you played'],['Human review','None'],['Appeal route','None'],['Reason given to you','"The draw was random."']].map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('');
   const led=[['V. Halde (Council kin)','Housing','0','Spire Residence','Patron list'],['Citizen 4471','Housing','2','Spire Residence','Public winner, broadcast for morale'],['Aliya R.','Employment','3','Hospital orderly','Reassignment request denied'],['M. Oyelaran','Healthcare','11','Waitlist: 14 months','—'],[esc(S.name)+' (you)',L.name,String(S.spent),L.out[S.fate],'Fixed at registration']];
   $('#ledger').innerHTML=led.map((r,i)=>`<tr class="${i===led.length-1?'you':''}">${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
 }
 $('#again').onclick=()=>{tone(196,.5,'triangle');go('draw')};
 $('#close').onclick=()=>{endLine(S.draws>1?`You drew ${S.draws} times, knowing. The Prism gave you the same answer every time.`:'You saw the ledger. Your marks never mattered — but tomorrow, the terminal will glow just as warmly.');go('end')};
 const endLine=t=>{$('#endLine').textContent=t};
-$('#restart').onclick=()=>{Object.assign(S,{marks:0,spent:0,draws:0,deeds:[]});setMarks();nameEl.value='';$('#regBtn').disabled=true;
+$('#restart').onclick=()=>{$('#crush').value='';Object.assign(S,{marks:0,spent:0,draws:0,deeds:[],spins:0,bet:0,won:0,near:0,ldw:0,welcomed:false});$('#smsg').className='smsg';$('#smsg').textContent='Pull to test your fortune';$('#machine').classList.remove('won');setMarks();nameEl.value='';$('#regBtn').disabled=true;
   document.querySelectorAll('#deeds input').forEach(i=>i.checked=false);$('#deedBox').style.display='none';$('#gnext').style.display='none';
   const c=$('#gcover');c.style.display='grid';c.innerHTML=gcoverHTML;$('#gstart').onclick=startGame;$('#gscore').textContent='+0';$('#gtime').textContent='15.0s';go('intro')};
 
